@@ -1,0 +1,56 @@
+/*
+ * Safe Rename: layout only. Colours, fonts, buttons and dialogs come from Joget's Design System, which the builder page
+ * already loads (wro/jds.min.css). Nothing here sets a colour, so the panel follows the builder's theme.
+ */
+.sr-overlay {
+    /* The Design System sets these only under .modal, so the dialog takes them from the page's body colours */
+    --jgt-modal-bg: var(--jgt-body-bg, #fff);
+    --jgt-modal-color: var(--jgt-body-color, #212529);
+    --jgt-modal-border-color: var(--jgt-border-color-translucent, rgba(0, 0, 0, .175));
+    --jgt-modal-border-radius: var(--jgt-border-radius-lg, .5rem);
+    --jgt-modal-border-width: var(--jgt-border-width, 1px);
+    --jgt-modal-box-shadow: var(--jgt-box-shadow, 0 .5rem 1rem rgba(0, 0, 0, .15));
+    --jgt-modal-padding: 1rem;
+    --jgt-modal-header-padding: .75rem 1rem;
+    --jgt-modal-header-border-width: var(--jgt-border-width, 1px);
+    --jgt-modal-header-border-color: var(--jgt-border-color, #dee2e6);
+    --jgt-modal-footer-border-width: var(--jgt-border-width, 1px);
+    --jgt-modal-footer-border-color: var(--jgt-border-color, #dee2e6);
+    --jgt-modal-footer-gap: .5rem;
+    --jgt-modal-inner-border-radius: calc(var(--jgt-modal-border-radius) - var(--jgt-modal-border-width));
+    position: fixed;
+    inset: 0;
+    z-index: 1055;
+    background: rgba(0, 0, 0, .5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.sr-dialog {
+    width: min(780px, 100%);
+    max-height: calc(100vh - 32px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.sr-dialog .modal-body {
+    overflow: auto;
+}
+
+.min-width-0 {
+    min-width: 0;
+}
+
+@media (max-width: 560px) {
+    .sr-overlay {
+        padding: 0;
+    }
+
+    .sr-dialog {
+        max-height: 100vh;
+        border-radius: 0;
+    }
+}
