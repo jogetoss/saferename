@@ -1,6 +1,6 @@
 # Description
 
-This repository is meant to serve as a general template for how to set up new repositories in the JogetOSS organization. 
+Safe Rename lets admins rename a form field's ID in the Form Builder and updates what refers to it, with a data copy, backup and Undo. Works with Joget DX 9 or later.
 
 # Getting Help
 
